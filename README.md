@@ -1,32 +1,17 @@
 # Tapp-Networking-Android
 
-Lightweight, transport-agnostic networking foundation for the Tapp SDKs. It builds environment-aware URLs and typed endpoints (`deeplink`, `secrets`, `influencer/add`, `linkData`, `event`) and returns plain Kotlin request shapes—so downstream SDKs can choose any HTTP client (OkHttp, Ktor, Retrofit).
+> [!WARNING]
+> **This repository is archived and no longer maintained.** Do not add it to your app.
 
----
+The Tapp Android SDK does not use this library. Android networking is part of the SDK itself, in the `Tapp-Core` module of [Tapp-Android](https://github.com/tapp-so/Tapp-Android).
 
-## Features
-- **Env-aware base URLs** (Sandbox / Production)
-- **Typed endpoint builders** → consistent headers/body
-- **Pure models** (`RequestModels`) — no UI deps
-- **ConfigProvider SPI** — plug in your tokens/config
-- **HTTP-client agnostic** — returns a simple `HttpRequest`
-- **JitPack-ready** (release variant + sources)
+To integrate Tapp on Android, follow the [Tapp-Android README](https://github.com/tapp-so/Tapp-Android#readme) and add one of its two artifacts:
 
-## Compatibility
-- **minSdk** 21
-- **compileSdk** 34
-- **AGP** 8.7.x • **Kotlin** 1.9.x • **JDK** 17 (bytecode 11/17 both fine)
+- `Tapp-Native` for Tapp on its own
+- `Tapp-Adjust` if your app uses Adjust
 
----
+Both bring in `Tapp-Core`, including networking, automatically.
 
-## Installation (via JitPack)
+## History
 
-1) Add JitPack to your **settings.gradle(.kts)**:
-```kotlin
-dependencyResolutionManagement {
-  repositories {
-    google()
-    mavenCentral()
-    maven("https://jitpack.io")
-  }
-}
+This repository was an early, standalone version of the networking layer (request models and endpoint builders, without an HTTP client), published once as `1.0.0` in September 2025. That code was superseded by `Tapp-Core` and has not been updated since. The `1.0.0` tag remains available.
